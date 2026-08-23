@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企业知识库 RAG</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="layout">
+    <header><p class="eyebrow">RAG DEMO</p><h1>企业知识库助手</h1><p>上传内部资料，然后只根据资料内容进行可追溯问答。</p></header>
+    <section class="panel">
+      <div><h2>1. 建立知识库</h2><p>支持 PDF、TXT、Markdown，文档将在本地切分并写入向量库。</p></div>
+      <form id="upload-form"><input id="file" type="file" accept=".pdf,.txt,.md" required /><button type="submit">上传并处理</button></form>
+      <p id="upload-status" class="status"></p><ul id="document-list" class="document-list"></ul>
+    </section>
+    <section class="panel">
+      <div><h2>2. 向知识库提问</h2><p>回答会附带检索到的原文片段，便于检查模型有没有编造。</p></div>
+      <div id="messages" class="messages"><article class="message assistant">你好，请先上传企业资料，再向我提问。</article></div>
+      <form id="chat-form" class="chat-form"><textarea id="question" rows="3" placeholder="例如：公司的年假制度是什么？" required></textarea><button type="submit">发送问题</button></form>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
+
