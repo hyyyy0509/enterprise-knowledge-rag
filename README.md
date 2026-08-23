@@ -74,7 +74,16 @@ python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-打开 `.env`，填写真实密钥、接口地址、对话模型和 Embedding 模型。不要把 `.env` 提交到 GitHub。
+打开 `.env`，填写新生成的百炼 API Key。项目默认使用中国大陆公共访问地址、`qwen-plus` 对话模型和 `text-embedding-v4` 向量模型。不要把 `.env` 提交到 GitHub，也不要把密钥发送到聊天、截图或提交记录中。
+
+```env
+LLM_API_KEY=在这里填写新生成的百炼API-Key
+LLM_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
+LLM_MODEL=qwen-plus
+EMBEDDING_MODEL=text-embedding-v4
+```
+
+如果你的百炼控制台要求使用业务空间专属地址，请把 `LLM_BASE_URL` 换成控制台展示的地址。API Key 与地域必须对应。
 
 ### 4. 启动服务
 
@@ -159,4 +168,3 @@ SQLite/MySQL 保存文档状态、用户和聊天记录等结构化数据；Chro
 3. 增加 BM25 与向量混合检索。
 4. 接入 Reranker，比较优化前后的结果。
 5. 增加文档删除、用户登录和知识库权限隔离。
-
